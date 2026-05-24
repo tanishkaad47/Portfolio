@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tanishka Dhebe | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #1a3c5e;
+      --accent: #2e7dbc;
+      --accent-light: #4fa3e0;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --gradient: linear-gradient(135deg, #1a3c5e 0%, #2e7dbc 100%);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(26, 60, 94, 0.97);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+    }
+    .nav-logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+    .nav-logo span { color: var(--accent-light); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent-light); }
+
+    /* HERO */
+    #hero {
+      background: var(--gradient);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 5% 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      top: -150px; right: -150px;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      bottom: -100px; left: -100px;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-avatar {
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: 4px solid rgba(255,255,255,0.4);
+      margin: 0 auto 1.5rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    .hero-greeting {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.7);
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .hero-name {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+    .hero-title {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+    .hero-desc {
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+      color: rgba(255,255,255,0.75);
+      font-size: 1rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: #fff;
+      color: var(--primary);
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.6);
+      color: #fff;
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+
+    /* SECTIONS */
+    section { padding: 90px 5%; }
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    .section-line {
+      width: 60px; height: 4px;
+      background: var(--gradient);
+      border-radius: 2px;
+      margin-bottom: 3rem;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* ABOUT */
+    #about { background: var(--card); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .stat-card {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 0.25rem;
+    }
+
+    /* SKILLS */
+    #skills { background: var(--bg); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-category {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .skill-category:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+    .skill-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+    .skill-cat-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      background: linear-gradient(135deg, rgba(46,125,188,0.1), rgba(26,60,94,0.1));
+      color: var(--accent);
+      border: 1px solid rgba(46,125,188,0.2);
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* PROJECTS */
+    #projects { background: var(--card); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--bg);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+    .project-banner {
+      height: 12px;
+      background: var(--gradient);
+    }
+    .project-body { padding: 1.75rem; flex: 1; display: flex; flex-direction: column; }
+    .project-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+    .project-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      flex: 1;
+      margin-bottom: 1.25rem;
+    }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tech-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* EXPERIENCE */
+    #experience { background: var(--bg); }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--gradient);
+      border-radius: 2px;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      padding-left: 2rem;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -2.45rem;
+      top: 0.4rem;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 3px var(--accent);
+    }
+    .timeline-date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.3rem;
+    }
+    .timeline-role {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .timeline-org {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+    .timeline-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    /* EDUCATION */
+    #education { background: var(--card); }
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .edu-card {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .edu-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.07); }
+    .edu-icon {
+      font-size: 2.5rem;
+      flex-shrink: 0;
+    }
+    .edu-degree {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .edu-school {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin: 0.2rem 0;
+    }
+    .edu-year {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* CONTACT */
+    #contact {
+      background: var(--gradient);
+      text-align: center;
+    }
+    #contact .section-label { color: rgba(255,255,255,0.7); }
+    #contact .section-title { color: #fff; }
+    #contact .section-line { background: rgba(255,255,255,0.4); margin: 0 auto 2rem; }
+    #contact p { color: rgba(255,255,255,0.8); max-width: 500px; margin: 0 auto 2.5rem; }
+    .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .contact-link {
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 0.75rem 1.75rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .contact-link:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer {
+      background: var(--primary);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Tanishka<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-avatar">👩‍💻</div>
+      <p class="hero-greeting">Welcome to my portfolio</p>
+      <h1 class="hero-name">Tanishka Dhebe</h1>
+      <p class="hero-title">Python Developer &nbsp;|&nbsp; IoT Engineer &nbsp;|&nbsp; Embedded Systems</p>
+      <p class="hero-desc">
+        Passionate about building intelligent systems that bridge the physical and digital world — from embedded hardware to AI-powered applications.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <p class="section-label">About Me</p>
+      <h2 class="section-title">Who I Am</h2>
+      <div class="section-line"></div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm <strong>Tanishka Dhebe</strong>, a developer with a passion for Python, IoT, and embedded systems. I love designing solutions that sit at the intersection of hardware and software — building things that are both smart and functional.
+          </p>
+          <p>
+            My toolkit spans from low-level languages like C and C++ for microcontroller programming, to Python for AI and automation, to HTML for bringing ideas to the web. I'm driven by curiosity and enjoy solving real-world problems through technology.
+          </p>
+          <p>
+            When I'm not coding, I'm exploring new tech, tinkering with hardware, or working on creative side projects that push the boundaries of what's possible.
+          </p>
+        </div>
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-number">3+</div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">5+</div>
+            <div class="stat-label">Technologies</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">2</div>
+            <div class="stat-label">Domains: IoT + AI</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">∞</div>
+            <div class="stat-label">Curiosity</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <p class="section-label">My Skills</p>
+      <h2 class="section-title">What I Work With</h2>
+      <div class="section-line"></div>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <div class="skill-icon">🐍</div>
+          <div class="skill-cat-title">Programming Languages</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">C</span>
+            <span class="skill-tag">C++</span>
+            <span class="skill-tag">HTML</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-icon">🔌</div>
+          <div class="skill-cat-title">IoT & Embedded Systems</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Arduino</span>
+            <span class="skill-tag">Raspberry Pi</span>
+            <span class="skill-tag">Sensors</span>
+            <span class="skill-tag">Microcontrollers</span>
+            <span class="skill-tag">Embedded C</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-icon">🤖</div>
+          <div class="skill-cat-title">AI & Automation</div>
+          <div class="skill-tags">
+            <span class="skill-tag">AI with Python</span>
+            <span class="skill-tag">Automation Scripts</span>
+            <span class="skill-tag">Data Processing</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-icon">🌐</div>
+          <div class="skill-cat-title">Web Development</div>
+          <div class="skill-tags">
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">Responsive Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <p class="section-label">My Work</p>
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="section-line"></div>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-banner"></div>
+          <div class="project-body">
+            <div class="project-icon">🌦️</div>
+            <div class="project-title">IoT-Based Weather Station</div>
+            <div class="project-desc">
+              A real-time weather monitoring system built using IoT sensors and microcontrollers. Collects and displays temperature, humidity, and atmospheric data via a connected dashboard.
+            </div>
+            <div class="project-tech">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">IoT</span>
+              <span class="tech-badge">C++</span>
+              <span class="tech-badge">Sensors</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-banner"></div>
+          <div class="project-body">
+            <div class="project-icon">🤖</div>
+            <div class="project-title">AI Assistant using Python</div>
+            <div class="project-desc">
+              An intelligent AI assistant built in Python that can understand user queries, provide responses, and automate tasks — designed to be lightweight and extensible.
+            </div>
+            <div class="project-tech">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">AI/NLP</span>
+              <span class="tech-badge">Automation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-banner"></div>
+          <div class="project-body">
+            <div class="project-icon">🔥</div>
+            <div class="project-title">Scroll to Burnout</div>
+            <div class="project-desc">
+              A creative project exploring the impact of digital overuse — using interactive elements to raise awareness about screen time and the effects of endless scrolling.
+            </div>
+            <div class="project-tech">
+              <span class="tech-badge">HTML</span>
+              <span class="tech-badge">CSS</span>
+              <span class="tech-badge">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-banner"></div>
+          <div class="project-body">
+            <div class="project-icon">🏨</div>
+            <div class="project-title">Hotel Website</div>
+            <div class="project-desc">
+              A fully responsive and professionally designed hotel website featuring room showcases, booking information, amenities section, and contact forms.
+            </div>
+            <div class="project-tech">
+              <span class="tech-badge">HTML</span>
+              <span class="tech-badge">CSS</span>
+              <span class="tech-badge">Web Design</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <p class="section-label">Experience</p>
+      <h2 class="section-title">My Journey</h2>
+      <div class="section-line"></div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2025 – Present</div>
+          <div class="timeline-role">AI & IoT Project Developer</div>
+          <div class="timeline-org">Cusrow Wadia Institute of Technology, Pune</div>
+          <div class="timeline-desc">
+            Building real-world projects including an AI Assistant using Python and an IoT-based Weather Station. Applying embedded systems knowledge to create hardware-software integrated solutions.
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2024 – 2025</div>
+          <div class="timeline-role">Diploma Student — Computer & IoT Engineering</div>
+          <div class="timeline-org">Cusrow Wadia Institute of Technology, Pune</div>
+          <div class="timeline-desc">
+            Started diploma program with focus on Python, C, C++, embedded systems, and IoT fundamentals. Developed foundational skills in programming, web development, and microcontroller-based projects.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container">
+      <p class="section-label">Education</p>
+      <h2 class="section-title">Academic Background</h2>
+      <div class="section-line"></div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-icon">🎓</div>
+          <div>
+            <div class="edu-degree">Diploma in Computer & IoT Engineering</div>
+            <div class="edu-school">Cusrow Wadia Institute of Technology, Pune</div>
+            <div class="edu-year">2024 – 2027 (Expected)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Let's Connect</h2>
+      <div class="section-line"></div>
+      <p>I'm always open to exciting opportunities, collaborations, or just a friendly chat about tech and ideas.</p>
+      <div class="contact-links">
+        <a href="mailto:tanishkadhebe@gmail.com" class="contact-link">📧 Email Me</a>
+        <a href="https://linkedin.com/in/tanishkadhebe" target="_blank" class="contact-link">💼 LinkedIn</a>
+        <a href="https://github.com/tanishkadhebe" target="_blank" class="contact-link">🐙 GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Tanishka Dhebe · Built with passion & purpose</p>
+  </footer>
+
+</body>
+</html>
